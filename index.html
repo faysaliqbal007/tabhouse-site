@@ -3,58 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TabHouse: a calm, productive new tab</title>
-<meta name="description" content="TabHouse turns every new tab into a calm home for your day, with your apps, widgets and wallpapers. No ads, no tracking.">
-<meta property="og:title" content="TabHouse">
-<meta property="og:description" content="Everything you need, right where you start.">
-<meta property="og:image" content="https://faysaliqbal007.github.io/tabhouse-site/screenshot.jpg">
+<title>TabHouse: a calm, beautiful new tab</title>
+<meta name="description" content="TabHouse turns every new tab into a calm home for your day, with your apps, widgets and 29 wallpapers. Free for Chrome and Edge. No ads, no tracking.">
+<meta property="og:title" content="TabHouse: a calm, beautiful new tab">
+<meta property="og:description" content="Everything you need, right where you start. Free for Chrome and Edge.">
+<meta property="og:image" content="https://faysaliqbal007.github.io/tabhouse-site/work.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#08171b">
 <link rel="icon" href="icon.png">
+<link rel="preload" as="image" href="w/mountains.avif" type="image/avif">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="hero">
-  <img src="hero.jpg" alt="">
-  <div class="time" id="time" aria-hidden="true">10:24</div>
-  <img class="front" src="hero-front.webp" alt="">
-  <div class="bar">
-    <a class="name" href="index.html"><img src="icon.png" width="34" height="34" alt="">TabHouse</a>
-    <nav><a href="privacy.html">Privacy policy</a></nav>
+<header class="hero" id="top">
+  <div class="scene" id="scene">
+    <div class="view on" data-w="mountains"><img src="w/mountains.avif" alt=""></div>
   </div>
-  <div class="pitch wrap">
-    <h1>Everything you need, right where you start.</h1>
-    <p>TabHouse turns every new tab into a calm home for your day: a big clock behind the hills, your apps one click away, and widgets for tasks, notes, focus and weather.</p>
-    <p class="get"><a class="btn" href="https://chromewebstore.google.com/detail/tabhouse/anhhjbpldeolahpnknflhielcccdekji">Add to Chrome</a><a class="btn second" href="https://microsoftedge.microsoft.com/addons/detail/tabhouse/pdkjjijeofnbcbdfbojpiipambccinhf">Get it for Edge</a></p>
-    <p class="small">Free for Chrome and Microsoft Edge. No account needed.</p>
+  <div class="time" id="time" aria-hidden="true">10:24</div>
+  <div class="scene front" id="front">
+    <div class="view on" data-w="mountains"><img src="w/mountains.avif" alt="" style="-webkit-mask-image:url(w/mountains-mask.webp);mask-image:url(w/mountains-mask.webp)"></div>
+  </div>
+  <div class="shade"></div>
+
+  <nav class="bar" aria-label="Main">
+    <a class="name" href="#top"><img src="icon.png" width="34" height="34" alt="">TabHouse</a>
+    <span class="links"><a href="#modes">Modes</a><a href="#widgets">Widgets</a><a href="#wallpapers">Wallpapers</a><a href="privacy.html">Privacy</a></span>
+  </nav>
+
+  <div class="pitch">
+    <h1>Everything you need, right&nbsp;where you start.</h1>
+    <p>A calm, beautiful home for every new tab: your apps, your tasks and the time, behind the mountains.</p>
+    <div class="get">
+      <a class="btn" data-store="chrome" href="https://chromewebstore.google.com/detail/tabhouse/anhhjbpldeolahpnknflhielcccdekji">Add to Chrome</a>
+      <a class="btn second" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/tabhouse/pdkjjijeofnbcbdfbojpiipambccinhf">Get it for Edge</a>
+    </div>
+    <p class="small">Free. No ads. No account needed.</p>
+    <div class="try" role="group" aria-label="Try a wallpaper">
+      <span>Try a wallpaper</span>
+      <button data-w="mountains" aria-pressed="true" aria-label="Mountains" title="Mountains"><img src="w/mountains-thumb.jpg" alt=""></button>
+      <button data-w="japan" aria-pressed="false" aria-label="Mount Fuji, Japan" title="Mount Fuji, Japan"><img src="w/japan-thumb.jpg" alt=""></button>
+      <button data-w="norway" aria-pressed="false" aria-label="Northern lights, Norway" title="Northern lights, Norway"><img src="w/norway-thumb.jpg" alt=""></button>
+      <button data-w="nepal" aria-pressed="false" aria-label="Himalaya, Nepal" title="Himalaya, Nepal"><img src="w/nepal-thumb.jpg" alt=""></button>
+      <button data-w="morocco" aria-pressed="false" aria-label="Sahara, Morocco" title="Sahara, Morocco"><img src="w/morocco-thumb.jpg" alt=""></button>
+      <button data-w="bolivia" aria-pressed="false" aria-label="Salt flats, Bolivia" title="Salt flats, Bolivia"><img src="w/bolivia-thumb.jpg" alt=""></button>
+    </div>
   </div>
 </header>
-<main class="wrap">
-  <section class="show">
-    <div><h2>A page for each part of your day</h2><p>Switch between Chill, Study, Code and Work, or make your own mode. Each one keeps its own apps, widgets and wallpaper.</p></div>
-    <img src="screenshot.jpg" width="1600" height="1000" alt="TabHouse in Work mode: a large clock behind the towers of Patagonia, tasks, a calendar and a dock of apps" loading="lazy">
+
+<main>
+  <section class="wrap modes" id="modes">
+    <h2>A page for each part of your day</h2>
+    <p class="lead">Each mode keeps its own apps, widgets and wallpaper. Press one to see it.</p>
+    <div class="pill" role="tablist" aria-label="Modes">
+      <button role="tab" id="t-chill" aria-selected="true" aria-controls="shot" data-m="chill">Chill</button>
+      <button role="tab" id="t-study" aria-selected="false" aria-controls="shot" data-m="study" tabindex="-1">Study</button>
+      <button role="tab" id="t-code" aria-selected="false" aria-controls="shot" data-m="code" tabindex="-1">Code</button>
+      <button role="tab" id="t-work" aria-selected="false" aria-controls="shot" data-m="work" tabindex="-1">Work</button>
+    </div>
+    <div class="shot" id="shot" role="tabpanel" aria-labelledby="t-chill">
+      <img class="on" data-m="chill" src="chill.jpg" width="1600" height="1000" alt="Chill mode: videos to go back to, music and social apps, over Mount Fuji" loading="lazy">
+      <img data-m="study" src="study.jpg" width="1600" height="1000" alt="Study mode: tasks, a countdown to an exam and a focus timer, under the northern lights" loading="lazy">
+      <img data-m="code" src="code.jpg" width="1600" height="1000" alt="Code mode: upcoming programming contests and developer apps, under the Milky Way" loading="lazy">
+      <img data-m="work" src="work.jpg" width="1600" height="1000" alt="Work mode: tasks, a calendar and work apps, over the towers of Patagonia" loading="lazy">
+    </div>
+    <p class="says" id="says" aria-live="polite">Videos you didn’t finish, your music and a quote to start with.</p>
   </section>
-  <section class="show">
-    <div><h2>As full or as simple as you like</h2><p>Start with the complete page, or only a search bar and your apps. Pick a layout, change any part of it, and save your own.</p></div>
-    <img src="simple.jpg" width="1600" height="1000" alt="The speed dial layout: a small clock, a search bar and a grid of apps over Mount Fuji" loading="lazy">
+
+  <section class="wide" id="widgets">
+    <div class="wrap split">
+      <div><h2>19 widgets, placed your way</h2><p class="lead">Weather, tasks, habits, a focus timer, world clocks, contests, your GitHub graph and more. Drag them where you want, at the size you want.</p></div>
+      <img class="frame" src="widgets.jpg" width="1600" height="1000" alt="A page full of widgets: weather, habits, contests, calendar, focus timer, GitHub graph, world clock and tasks" loading="lazy">
+    </div>
   </section>
-  <section class="show">
-    <div><h2>Add what you use</h2><p>Choose from 19 widgets and any website. Drag everything where you want it.</p></div>
-    <img src="widgets.jpg" width="1600" height="1000" alt="The Add window showing widgets such as tasks, notes, habits and a sticky note" loading="lazy">
+
+  <section class="wrap layouts">
+    <h2>As full or as simple as you like</h2>
+    <p class="lead">Pick a layout, change any part of it, and save your own.</p>
+    <div class="three">
+      <figure><img class="frame" src="dial.jpg" width="900" height="563" alt="Speed dial layout with a clock, a search bar and apps over the Himalaya" loading="lazy"><figcaption>Speed dial</figcaption></figure>
+      <figure><img class="frame" src="focus.jpg" width="900" height="563" alt="Focus layout with only the time, a search bar and a small dock over the Sahara" loading="lazy"><figcaption>Focus</figcaption></figure>
+      <figure><img class="frame" src="simple.jpg" width="900" height="563" alt="Simple layout with a search bar and apps on a plain background" loading="lazy"><figcaption>Simple</figcaption></figure>
+      <figure><img class="frame" src="dashboard.jpg" width="900" height="563" alt="Dashboard layout with a small clock, search in the top bar and solid widgets over Monument Valley" loading="lazy"><figcaption>Dashboard</figcaption></figure>
+      <figure><img class="frame" src="side.jpg" width="900" height="563" alt="Side modes layout with the modes in a column on the left, over the highlands of Iceland" loading="lazy"><figcaption>Side modes</figcaption></figure>
+      <figure><img class="frame" src="airy.jpg" width="900" height="563" alt="Airy layout with see-through widgets and a light dock over Milford Sound" loading="lazy"><figcaption>Airy</figcaption></figure>
+    </div>
   </section>
-  <section class="facts">
-    <div><h2>Keep watching</h2><p>Go back to the last videos and courses you didn’t finish, from the moment you stopped. This list stays on your device.</p></div>
-    <div><h2>Private by design</h2><p>No ads, no analytics, no tracking. TabHouse works fully without an account.</p></div>
-    <div><h2>The same on every computer</h2><p>Signing in with Google is optional and does one thing: it keeps your setup in sync.</p></div>
+
+  <section class="walls" id="wallpapers">
+    <div class="wrap"><h2>29 wallpapers, from Nepal to Bolivia</h2><p class="lead">Let them change with the time of day, or use your own picture. Press one to see it at the top.</p></div>
+    <div class="strip" id="strip" tabindex="0" role="group" aria-label="Wallpapers"></div>
   </section>
+
+  <section class="wrap facts">
+    <div><h3>Keep watching</h3><p>Go back to the videos and courses you didn’t finish, from the moment you stopped. This list stays on your device.</p></div>
+    <div><h3>Private by design</h3><p>No ads, no analytics, no tracking. TabHouse works fully without an account.</p></div>
+    <div><h3>The same on every computer</h3><p>Signing in with Google is optional and does one thing: it keeps your setup in sync.</p></div>
+  </section>
+
   <section class="last">
-    <h2>Open a new tab you like</h2>
-    <p class="get"><a class="btn" href="https://chromewebstore.google.com/detail/tabhouse/anhhjbpldeolahpnknflhielcccdekji">Add to Chrome</a><a class="btn second" href="https://microsoftedge.microsoft.com/addons/detail/tabhouse/pdkjjijeofnbcbdfbojpiipambccinhf">Get it for Edge</a></p>
+    <img src="w/chile.avif" alt="" loading="lazy">
+    <div>
+      <h2>Your next tab can look like this.</h2>
+      <div class="get">
+        <a class="btn" data-store="chrome" href="https://chromewebstore.google.com/detail/tabhouse/anhhjbpldeolahpnknflhielcccdekji">Add to Chrome</a>
+        <a class="btn second" data-store="edge" href="https://microsoftedge.microsoft.com/addons/detail/tabhouse/pdkjjijeofnbcbdfbojpiipambccinhf">Get it for Edge</a>
+      </div>
+    </div>
   </section>
 </main>
 <footer class="wrap"><span>TabHouse</span><a href="privacy.html">Privacy policy</a><a href="mailto:mmfaysaliqbal@gmail.com">mmfaysaliqbal@gmail.com</a><a href="https://www.linkedin.com/in/faysaliqbal007" target="_blank" rel="noopener">LinkedIn</a></footer>
-<script>
-const show = () => { const d = new Date(); document.getElementById('time').textContent = (d.getHours() % 12 || 12) + ':' + String(d.getMinutes()).padStart(2, '0'); };
-show(); setInterval(show, 5000);
-</script>
+<script src="site.js"></script>
 </body>
 </html>
